@@ -8,6 +8,10 @@
 
 <h1>Movie &amp; Book Tracker</h1>
 
+<ul th:if="${errors != null}" style="color:red">
+    <li th:each="e : ${errors}" th:text="${e.defaultMessage}"></li>
+</ul>
+
 <!-- Add or Edit Movie -->
 <form th:action="@{/save}" method="post">
     <input type="hidden" name="id" th:value="${movie.id}">
