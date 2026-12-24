@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie &amp; Book Tracker</title>
+</head>
+<body>
+
+<h1>Movie &amp; Book Tracker</h1>
+
+<!-- Add or Edit Movie -->
+<form th:action="@{/save}" method="post">
+    <input type="hidden" name="id" th:value="${movie.id}">
+
+    <input name="title" placeholder="Title"
+           th:value="${movie.title}" required>
+
+    <input name="director" placeholder="Director"
+           th:value="${movie.director}">
+
+    <input name="year" type="number" placeholder="Year"
+           th:value="${movie.year}">
+
+    <input name="genre" placeholder="Genre"
+           th:value="${movie.genre}">
+
+    <label>
+        <input type="checkbox" name="watched"
+               th:checked="${movie.watched}">
+        Watched
+    </label>
+
+    <button type="submit">Save</button>
+</form>
+
+<!-- Our Movies -->
+<h2>Our Movies</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Title</th>
+        <th>Director</th>
+        <th>Year</th>
+        <th>Genre</th>
+        <th>Watched</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="m : ${movies}">
+        <td th:text="${m.title}"></td>
+        <td th:text="${m.director}"></td>
+        <td th:text="${m.year}"></td>
+        <td th:text="${m.genre}"></td>
+        <td th:text="${m.watched} ? 'Yes' : 'No'"></td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${m.id})}">Edit</a>
+
+            <form th:action="@{/delete/{id}(id=${m.id})}"
+                  method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<!-- Partner Books -->
+<h2>Partner Books</h2>
+
+<p th:if="${partnerBooks == null}">
+    Partner Book API is currently unavailable.
+</p>
+
+<table th:if="${partnerBooks != null}" border="1" cellpadding="5">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Year</th>
+        <th>Genre</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="p : ${partnerBooks}">
+        <td th:text="${p.title}"></td>
+        <td th:text="${p.author}"></td>
+        <td th:text="${p.year}"></td>
+        <td th:text="${p.genre}"></td>
+        <td th:text="${p.status}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
